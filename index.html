@@ -167,6 +167,25 @@ nav a.cur{color:#fff;background:var(--ac)}
 .zbtn:focus-visible{outline:3px solid var(--tx);outline-offset:2px}
 .zbtn.pop{pointer-events:none;animation:zpop .25s ease forwards}
 @keyframes zpop{to{scale:1.7;opacity:0}}
+
+/* ===== Touches tennis (discrètes : lignes, trajectoires, rythme) ===== */
+/* Au survol, une carte laisse apparaître un cordage de raquette (plus net au centre : le « sweet spot ») */
+.card{position:relative;overflow:hidden}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .35s;
+  background:repeating-linear-gradient(0deg,transparent 0 13px,var(--ac) 13px 14px),repeating-linear-gradient(90deg,transparent 0 13px,var(--ac) 13px 14px);
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 72%);mask-image:radial-gradient(circle at 50% 50%,rgba(0,0,0,.9),transparent 72%)}
+.card:hover::after{opacity:.22}
+
+/* Changement de page : un léger balayage de coup droit, rapide au départ puis qui ralentit */
+@keyframes in{from{opacity:0;transform:translate3d(-18px,6px,0) skewX(-2.5deg)}}
+.page.on{animation:in .5s cubic-bezier(.16,1,.3,1)}
+
+/* Barres de compétences : accélération franche puis relâchement, comme un geste d'accompagnement */
+.bar i{transition:width 1.3s cubic-bezier(.16,1,.3,1)}
+
+/* Pied de page : ligne de fond avec sa marque centrale */
+footer{position:relative}
+footer::before{content:"";display:block;width:min(560px,80%);height:12px;margin:0 auto 26px;border-top:2px solid var(--bd);background:linear-gradient(var(--bd),var(--bd)) center top/2px 12px no-repeat}
 </style>
 </head>
 <body>
@@ -200,7 +219,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 <section id="presentation" class="hero page">
   <div class="tag">// Bonjour, je suis Louen Lecene</div>
   <h1>Futur <span>technicien réseau</span></h1>
-  <p class="lead">Futur technicien réseau en alternance (Grand Paris Sud / Utec). Sportif engagé, je mets ma discipline et mon sens de la résolution de problèmes au service de la fiabilité et de la sécurité des réseaux.</p>
+  <p class="lead">Futur technicien réseau en alternance (Grand Paris Sud / Utec). Sportif engagé, je mets ma discipline, mon sens de l'anticipation et de la résolution de problèmes au service de la fiabilité et de la sécurité des réseaux.</p>
   <a class="btn" href="#projets">Voir mes projets</a><a class="btn o" href="https://mail.google.com/mail/?view=cm&fs=1&to=louen.lecene@gmail.com" target="_blank" rel="noopener">Me contacter</a>
 
   <div class="tl">
@@ -219,7 +238,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 
 <!-- ÉCOLE -->
 <section id="ecole" class="page">
-  <div class="tag">// 02 — Formation</div>
+  <div class="tag">// 15 — Formation</div>
   <h2>L'école : UTEC</h2>
   <p>L'UTEC est l'école de la CCI Seine-et-Marne. Depuis plus de 40 ans, elle forme des jeunes en alternance, du CAP au Bac+5, pour répondre aux besoins en compétences des entreprises du territoire. Elle est présente sur quatre campus : Avon-Fontainebleau, Émerainville-Marne-la-Vallée, Melun et Provins. Je suis ma formation, le BTS SIO option SISR, sur le campus de Melun.</p>
   <h3 style="margin-top:28px">Chiffres clés</h3>
@@ -270,7 +289,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 
 <!-- ENTREPRISE -->
 <section id="entreprise" class="page">
-  <div class="tag">// 03 — Alternance</div>
+  <div class="tag">// 30 — Alternance</div>
   <h2>L'entreprise : Grand Paris Sud</h2>
   <p>Grand Paris Sud Seine-Essonne-Sénart est une communauté d'agglomération créée en janvier 2016, au sud de l'Île-de-France. Elle regroupe 23 communes réparties sur deux départements, l'Essonne et la Seine-et-Marne, et compte plus de 355 000 habitants. Employant environ 1 600 agents, elle conçoit et met en œuvre des politiques publiques au service des habitants : aménagement des espaces publics, rénovation urbaine, transition énergétique, services urbains, culture et sport. Je réalise mon alternance au sein de son service informatique.</p>
   <div class="grid" style="margin-top:24px">
@@ -285,7 +304,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 
 <!-- PROJETS -->
 <section id="projets" class="page">
-  <div class="tag">// 04 — Réalisations</div>
+  <div class="tag">// 40 — Réalisations</div>
   <h2>Projets</h2>
   <div class="tabs">
     <button class="on" data-t="p1">UTEC</button><button data-t="p2">Entreprise</button><button data-t="p3">Personnel</button>
@@ -306,7 +325,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 
 <!-- COMPÉTENCES -->
 <section id="competences" class="page">
-  <div class="tag">// 05 — Savoir-faire</div>
+  <div class="tag">// AV — Savoir-faire</div>
   <h2>Compétences</h2>
   <div class="grid">
     <div class="card"><h3>🌐 Réseau</h3>
@@ -326,7 +345,7 @@ nav a.cur{color:#fff;background:var(--ac)}
 
 <!-- VEILLE -->
 <section id="veille" class="page">
-  <div class="tag">// 06 — Veille</div>
+  <div class="tag">// Jeu — Veille</div>
   <h2>Veille technologique</h2>
   <div class="grid">
     <div class="card"><h3>[Sujet 1 : Wi-Fi 7]</h3><p>[Résumé en 2 lignes de ce que tu as appris.]</p><span class="chip">Source : [lien]</span></div>
@@ -502,6 +521,11 @@ addEventListener('keydown',e=>{
     for(const it of items.slice())it.el.remove();
     items=[];
   }
+});
+/* Changement de page : les boutons tombés disparaissent */
+addEventListener('hashchange',()=>{
+  for(const it of items.slice()){it.el.classList.add('pop');setTimeout(()=>it.el.remove(),250)}
+  items=[];
 });
 addEventListener('resize',()=>{
   for(const it of items){it.x=Math.min(it.x,Math.max(0,innerWidth-it.w));it.rest=false;it.vy=0;it.el.classList.remove('rest')}
