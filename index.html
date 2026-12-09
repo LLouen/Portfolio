@@ -193,6 +193,31 @@ footer::before{content:"";display:block;width:min(560px,80%);height:12px;margin:
   .tl div::before{left:12px;top:-10px}
   .tl div:hover{transform:scale(1.04);transform-origin:left top}
 }
+/* ===== Accueil : un court vu de dessus, six zones cliquables, filet au centre ===== */
+.hub .tag,.hub .hint{position:relative;z-index:1}
+.court-wrap{--cw:clamp(86px,11vw,124px);position:relative;display:grid;margin:34px auto 26px;
+  width:min(100%,1000px,max(640px,calc((100svh - 200px) * 2.16)));aspect-ratio:23.77/10.97;
+  grid-template-columns:23.1fr 26.9fr 26.9fr 23.1fr;grid-template-rows:12.5fr 37.5fr 37.5fr 12.5fr;
+  background:color-mix(in srgb,var(--ac) 8%,var(--card));box-shadow:0 0 0 3px var(--ac);border-radius:2px;text-align:center}
+.zone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:6px;color:var(--tx);text-decoration:none;
+  font-weight:700;font-size:clamp(.8rem,1.6vw,1.05rem);box-shadow:0 0 0 1.5px var(--ac);transition:background .25s}
+.zone span{font-size:clamp(1.4rem,3.2vw,2.3rem);line-height:1;transition:transform .25s}
+.zone:hover,.zone:focus-visible{background:color-mix(in srgb,var(--ac) 18%,transparent);outline:none}
+.zone:hover span,.zone:focus-visible span{transform:translateY(-4px) scale(1.12)}
+.z1{grid-column:1;grid-row:2/4}.z2{grid-column:2;grid-row:2}.z3{grid-column:2;grid-row:3}
+.z4{grid-column:3;grid-row:2}.z5{grid-column:3;grid-row:3}.z6{grid-column:4;grid-row:2/4}
+.court-wrap::after{content:"";position:absolute;left:50%;top:-4%;bottom:-4%;width:10px;transform:translateX(-50%);z-index:2;pointer-events:none;
+  border:2px solid var(--tx);border-radius:3px;background-color:var(--bg);
+  background-image:repeating-linear-gradient(45deg,transparent 0 3px,var(--tx) 3px 4px),repeating-linear-gradient(-45deg,transparent 0 3px,var(--tx) 3px 4px)}
+.court-wrap .core{z-index:3;width:var(--cw);margin:calc(var(--cw) / -2)}
+.court-wrap .core b{font-size:clamp(.7rem,1.3vw,.95rem);padding:0 10px}
+.court-wrap .core small{display:none}
+@media (max-width:699px){
+  .court-wrap{width:min(100%,340px);aspect-ratio:10.97/23.77;grid-template-columns:12.5fr 37.5fr 37.5fr 12.5fr;grid-template-rows:23.1fr 26.9fr 26.9fr 23.1fr}
+  .z1{grid-column:2/4;grid-row:1}.z2{grid-column:2;grid-row:2}.z3{grid-column:3;grid-row:2}
+  .z4{grid-column:2;grid-row:3}.z5{grid-column:3;grid-row:3}.z6{grid-column:2/4;grid-row:4}
+  .court-wrap::after{left:-4%;right:-4%;top:50%;bottom:auto;width:auto;height:10px;transform:translateY(-50%)}
+}
 </style>
 </head>
 <body>
@@ -207,19 +232,17 @@ footer::before{content:"";display:block;width:min(560px,80%);height:12px;margin:
 
 <!-- ACCUEIL -->
 <section id="accueil" class="hub page">
-  <span class="pill" style="left:4%;top:18%">VLAN</span><span class="pill" style="left:14%;top:34%">Cisco</span><span class="pill" style="left:6%;top:52%">TCP/IP</span><span class="pill" style="left:12%;top:68%">Linux</span><span class="pill" style="left:3%;top:84%">Active Directory</span><span class="pill" style="right:5%;top:20%">Firewall</span><span class="pill" style="right:15%;top:36%">DNS</span><span class="pill" style="right:7%;top:54%">VPN</span><span class="pill" style="right:13%;top:70%">Wi-Fi</span><span class="pill" style="right:4%;top:85%">Proxmox</span>
   <div class="tag">Louen Lecene Alternant</div>
-  <div class="orbit">
-    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><ellipse cx="50" cy="50" rx="40" ry="38"/><line x1="50" y1="50" x2="50" y2="12"/><line x1="50" y1="50" x2="84.6" y2="31"/><line x1="50" y1="50" x2="84.6" y2="69"/><line x1="50" y1="50" x2="50" y2="88"/><line x1="50" y1="50" x2="15.4" y2="69"/><line x1="50" y1="50" x2="15.4" y2="31"/></svg>
+  <div class="court-wrap">
+    <a class="zone z1" href="#presentation"><span>👤</span>Présentation</a>
+    <a class="zone z2" href="#ecole"><span>🎓</span>École</a>
+    <a class="zone z3" href="#entreprise"><span>🏢</span>Entreprise</a>
+    <a class="zone z4" href="#projets"><span>🛠️</span>Projets</a>
+    <a class="zone z5" href="#competences"><span>⚡</span>Compétences</a>
+    <a class="zone z6" href="#veille"><span>📡</span>Veille</a>
     <div class="core"><b>BTS SIO SISR</b><small>Services informatiques</small></div>
-    <div class="node" style="--x:50%;--y:12%"><a href="#presentation"><span>👤</span>Présentation</a></div>
-    <div class="node" style="--x:84.6%;--y:31%"><a href="#ecole"><span>🎓</span>École</a></div>
-    <div class="node" style="--x:84.6%;--y:69%"><a href="#entreprise"><span>🏢</span>Entreprise</a></div>
-    <div class="node" style="--x:50%;--y:88%"><a href="#projets"><span>🛠️</span>Projets</a></div>
-    <div class="node" style="--x:15.4%;--y:69%"><a href="#competences"><span>⚡</span>Compétences</a></div>
-    <div class="node" style="--x:15.4%;--y:31%"><a href="#veille"><span>📡</span>Veille</a></div>
   </div>
-  <div class="hint">Clique sur un thème pour ouvrir sa page</div>
+  <div class="hint">Clique sur une zone pour ouvrir sa page</div>
 </section>
 
 <!-- PRÉSENTATION -->
