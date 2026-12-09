@@ -186,6 +186,13 @@ nav a.cur{color:#fff;background:var(--ac)}
 /* Pied de page : ligne de fond avec sa marque centrale */
 footer{position:relative}
 footer::before{content:"";display:block;width:min(560px,80%);height:12px;margin:0 auto 26px;border-top:2px solid var(--bd);background:linear-gradient(var(--bd),var(--bd)) center top/2px 12px no-repeat}
+/* Frise chronologique horizontale (écrans larges) ; verticale sur mobile */
+@media (min-width:760px){
+  .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;border-left:0;border-top:3px solid var(--bd);margin:48px 0 30px;padding:0}
+  .tl div{margin:0;padding:28px 12px 10px}
+  .tl div::before{left:12px;top:-10px}
+  .tl div:hover{transform:scale(1.04);transform-origin:left top}
+}
 </style>
 </head>
 <body>
